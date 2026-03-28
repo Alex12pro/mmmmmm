@@ -1,37 +1,17 @@
-# Void
+# Void Vercel Fix
 
-Void is a polished in-site browser shell:
-- `index.html` = frontend UI
-- `worker.js` = backend proxy for Cloudflare Workers
+This version removes the Cloudflare worker dependency and fixes the 1042 problem by running the UI and proxy on the same Vercel project.
 
-## Quick setup
-1. Create a Cloudflare Worker.
-2. Paste in `worker.js` and deploy it.
-3. Copy the Worker URL.
-4. In `index.html`, set:
-   `window.VOID_BACKEND = "https://your-worker-url.workers.dev";`
-5. Open `index.html` locally or host it anywhere static.
+## Structure
+- public/index.html
+- api/go.js
+- vercel.json
 
-## Notes
-- Best for static and lightly dynamic sites.
-- Some sites with strict CSP, login flows, anti-bot systems, or complex JS apps may not work.
-- Use only for pages you are allowed to access.
+## Deploy
+1. Upload this folder to Vercel
+2. Deploy
+3. Open the deployed site
 
-
-Advanced worker upgrade notes:
-- Rewrites more tag types: iframe, source, object, poster, srcset, inline styles, style tags
-- Intercepts dynamic fetch/XHR requests
-- Intercepts pushState/replaceState and window.open
-- Rewrites dynamic nodes added after page load with a MutationObserver
-- Handles GET forms inside Void and attempts POST forms in-place
-
-Limits:
-- Some game sites with strict anti-bot checks, service workers, WebSockets, DRM, or hard origin checks can still fail
-- Login-heavy apps may still break
-- Canvas/WebGL games can work better than before, but not every site will
-
-
-Critical fix:
-- Fixed a Worker crash caused by the style tag rewriter
-- Do not open index.html with file:// because browsers treat local files as unique origins
-- Use any static host or a local server instead
+## Important
+- Do not open index.html with file://
+- Some heavy sites and some game sites may still fail because proxy rewriting is never perfect
